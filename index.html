@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzaria Vitória — Borborema/SP | Demonstração</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto:#0B0B0C;
+    --preto-2:#141416;
+    --preto-3:#1C1C1F;
+    --vermelho:#8E1B23;
+    --vermelho-escuro:#5E0F15;
+    --vermelho-vivo:#B01E28;
+    --dourado:#D4A537;
+    --dourado-claro:#F0CE7E;
+    --creme:#F7F2E8;
+    --texto:#EDE7DC;
+    --texto-suave:#B9B2A6;
+    --largura:1140px;
+    --altura-header:98px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Montserrat',system-ui,-apple-system,sans-serif;
+    font-weight:400;
+    background:var(--preto);
+    color:var(--texto);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4,strong,.btn,.logo{font-weight:900}
+
+  img{max-width:100%;display:block}
+
+  a{color:inherit;text-decoration:none}
+
+  .container{
+    width:100%;
+    max-width:var(--largura);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  section{scroll-margin-top:var(--altura-header)}
+
+  /* ---------- Faixa de identificação da demonstração ---------- */
+  .aviso-demo{
+    background:var(--dourado);
+    color:#1A1405;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-align:center;
+    padding:7px 16px;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Header fixo ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:1000;
+    background:rgba(11,11,12,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,165,55,.22);
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    height:68px;
+  }
+
+  .logo{
+    font-size:17px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#fff;
+    line-height:1.1;
+    white-space:nowrap;
+  }
+  .logo span{
+    display:block;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.34em;
+    color:var(--dourado);
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    list-style:none;
+  }
+  .nav-links a{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--dourado)}
+
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--vermelho);
+    color:#fff !important;
+    padding:12px 20px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    transition:background .2s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--vermelho-vivo);transform:translateY(-1px)}
+
+  .hamburger{
+    display:none;
+    background:none;
+    border:1px solid rgba(212,165,55,.4);
+    border-radius:8px;
+    padding:9px 11px;
+    cursor:pointer;
+  }
+  .hamburger span{
+    display:block;
+    width:20px;height:2px;
+    background:var(--dourado);
+    margin:4px 0;
+  }
+
+  /* ---------- Botões ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 30px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:900;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:none;
+    transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-whatsapp{
+    background:var(--dourado);
+    color:#1A1405;
+    box-shadow:0 10px 30px rgba(212,165,55,.28);
+  }
+  .btn-whatsapp:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(212,165,55,.4)}
+  .btn-ghost{
+    background:transparent;
+    color:#fff;
+    border:1.5px solid rgba(255,255,255,.35);
+  }
+  .btn-ghost:hover{border-color:var(--dourado);color:var(--dourado)}
+  .btn-vermelho{background:var(--vermelho);color:#fff}
+  .btn-vermelho:hover{background:var(--vermelho-vivo);transform:translateY(-3px)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:calc(var(--altura-header) + 78px) 0 92px;
+    background:
+      radial-gradient(ellipse at 78% 18%,rgba(176,30,40,.55),transparent 58%),
+      radial-gradient(ellipse at 12% 88%,rgba(94,15,21,.7),transparent 60%),
+      linear-gradient(160deg,#120406 0%,var(--preto) 55%,#0E0709 100%);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(212,165,55,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(212,165,55,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at 50% 45%,#000 25%,transparent 78%);
+    pointer-events:none;
+  }
+  .hero .container{position:relative;z-index:2;max-width:900px}
+
+  .selo{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    background:rgba(212,165,55,.12);
+    border:1px solid rgba(212,165,55,.42);
+    color:var(--dourado-claro);
+    padding:8px 17px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .selo::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--dourado);
+  }
+
+  .hero h1{
+    font-size:clamp(2.5rem,6.4vw,4.6rem);
+    line-height:1.04;
+    letter-spacing:-.02em;
+    color:#fff;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--dourado);
+    display:block;
+  }
+
+  .hero p.lead{
+    font-size:clamp(1rem,1.7vw,1.15rem);
+    color:var(--texto-suave);
+    max-width:640px;
+    margin-bottom:36px;
+  }
+
+  .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:46px}
+
+  .hero-fatos{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 40px;
+    padding-top:30px;
+    border-top:1px solid rgba(255,255,255,.12);
+  }
+  .fato{display:flex;flex-direction:column;gap:3px}
+  .fato .rotulo{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dourado);
+  }
+  .fato .valor{font-size:14.5px;font-weight:700;color:#fff}
+
+  /* ---------- Títulos de seção ---------- */
+  .secao{padding:96px 0}
+  .secao--clara{background:var(--creme);color:var(--preto)}
+
+  .cabecalho{max-width:680px;margin-bottom:52px}
+  .kicker{
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    display:block;
+    margin-bottom:14px;
+  }
+  .secao--clara .kicker{color:var(--vermelho)}
+  .cabecalho h2{
+    font-size:clamp(1.85rem,3.7vw,2.75rem);
+    line-height:1.12;
+    letter-spacing:-.015em;
+    margin-bottom:16px;
+  }
+  .secao--clara .cabecalho h2{color:var(--preto)}
+  .cabecalho p{font-size:16px;color:var(--texto-suave)}
+  .secao--clara .cabecalho p{color:#5C564C}
+
+  /* ---------- Serviços ---------- */
+  .grade-3{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+    gap:22px;
+  }
+
+  .card{
+    background:var(--preto-2);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:32px 28px;
+    transition:transform .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(212,165,55,.45)}
+
+  .card .icone{
+    width:54px;height:54px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(140deg,var(--vermelho),var(--vermelho-escuro));
+    color:var(--dourado-claro);
+    font-size:25px;
+    margin-bottom:20px;
+  }
+  .card h3{font-size:17.5px;color:#fff;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:var(--texto-suave)}
+  .card .link-card{
+    display:inline-block;
+    margin-top:16px;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    border-bottom:1px solid rgba(212,165,55,.45);
+    padding-bottom:3px;
+  }
+
+  /* ---------- Diferenciais ---------- */
+  .grade-4{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+  }
+  .diferencial{
+    background:linear-gradient(155deg,var(--vermelho-escuro),#2A0A0E);
+    border:1px solid rgba(212,165,55,.28);
+    border-radius:18px;
+    padding:30px 26px;
+  }
+  .diferencial .num{
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.2em;
+    color:var(--dourado);
+    display:block;
+    margin-bottom:14px;
+  }
+  .diferencial h3{font-size:16.5px;color:#fff;margin-bottom:9px}
+  .diferencial p{font-size:14px;color:rgba(247,242,232,.78)}
+
+  /* ---------- Depoimentos ---------- */
+  .nota-conteudo{
+    display:flex;
+    gap:11px;
+    align-items:flex-start;
+    background:rgba(212,165,55,.1);
+    border:1px dashed var(--dourado);
+    border-radius:12px;
+    padding:14px 18px;
+    font-size:13px;
+    color:#6B5518;
+    margin-bottom:34px;
+    max-width:760px;
+  }
+  .secao--escura .nota-conteudo{color:var(--dourado-claro)}
+
+  .depoimento{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:18px;
+    padding:32px 28px;
+    box-shadow:0 14px 34px rgba(0,0,0,.06);
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .estrelas{color:var(--dourado);font-size:15px;letter-spacing:3px}
+  .depoimento blockquote{
+    font-size:15.5px;
+    color:#3A352D;
+    line-height:1.7;
+    font-style:italic;
+  }
+  .autor{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .autor .avatar{
+    width:44px;height:44px;
+    border-radius:50%;
+    background:linear-gradient(140deg,var(--vermelho),var(--vermelho-escuro));
+    color:var(--dourado-claro);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;
+    font-size:15px;
+  }
+  .autor .nome{font-size:14px;font-weight:700;color:var(--preto);line-height:1.3}
+  .autor .origem{font-size:12px;color:#8A8378}
+
+  /* ---------- Sobre ---------- */
+  .sobre-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .sobre-texto h2{
+    font-size:clamp(1.8rem,3.5vw,2.6rem);
+    line-height:1.14;
+    color:#fff;
+    margin-bottom:20px;
+    letter-spacing:-.015em;
+  }
+  .sobre-texto p{color:var(--texto-suave);margin-bottom:16px;font-size:15.5px}
+  .sobre-texto .destaque{
+    color:var(--dourado-claro);
+    font-weight:700;
+    border-left:3px solid var(--dourado);
+    padding-left:16px;
+    margin-top:24px;
+    font-size:15.5px;
+  }
+
+  .monograma{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:24px;
+    background:
+      radial-gradient(circle at 30% 25%,rgba(176,30,40,.85),transparent 62%),
+      linear-gradient(150deg,#1A0508,var(--preto-3));
+    border:1px solid rgba(212,165,55,.35);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    overflow:hidden;
+  }
+  .monograma::before{
+    content:"";
+    position:absolute;
+    width:280px;height:280px;
+    border:1px dashed rgba(212,165,55,.3);
+    border-radius:50%;
+  }
+  .monograma .letra{
+    font-size:clamp(4.5rem,11vw,7.5rem);
+    font-weight:900;
+    color:var(--dourado);
+    line-height:1;
+    position:relative;
+    text-shadow:0 8px 34px rgba(212,165,55,.35);
+  }
+  .monograma .assinatura{
+    position:relative;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(247,242,232,.72);
+  }
+
+  /* ---------- Localização ---------- */
+  .local-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .painel{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:20px;
+    padding:36px 32px;
+  }
+  .painel h3{
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--vermelho);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .linha-info{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+  .linha-info:last-of-type{border-bottom:none}
+  .linha-info .marca{
+    width:38px;height:38px;flex:none;
+    border-radius:10px;
+    background:rgba(142,27,35,.1);
+    color:var(--vermelho);
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+  }
+  .linha-info .rotulo{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#9A9285;
+    display:block;
+    margin-bottom:3px;
+  }
+  .linha-info .valor{font-size:15px;font-weight:700;color:var(--preto);line-height:1.5}
+  .linha-info .valor a{color:var(--vermelho)}
+
+  .tag-validar{
+    display:inline-block;
+    margin-top:8px;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#7A5E10;
+    background:rgba(212,165,55,.2);
+    border:1px solid rgba(212,165,55,.55);
+    padding:4px 10px;
+    border-radius:999px;
+  }
+
+  .horarios{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .horarios li{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-size:14.5px;
+    padding-bottom:11px;
+    border-bottom:1px dashed rgba(0,0,0,.12);
+  }
+  .horarios li:last-child{border-bottom:none}
+  .horarios .dia{font-weight:700;color:var(--preto)}
+  .horarios .hora{color:#5C564C}
+
+  /* ---------- Chamada final ---------- */
+  .cta-final{
+    position:relative;
+    padding:88px 0;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(176,30,40,.6),transparent 65%),
+      linear-gradient(180deg,#140507,var(--preto));
+    text-align:center;
+    overflow:hidden;
+  }
+  .cta-final::before{
+    content:"";
+    position:absolute;
+    top:-140px;left:50%;
+    transform:translateX(-50%);
+    width:520px;height:520px;
+    border:1px solid rgba(212,165,55,.18);
+    border-radius:50%;
+  }
+  .cta-final .container{position:relative;z-index:2;max-width:760px}
+  .cta-final h2{
+    font-size:clamp(2rem,4.6vw,3.2rem);
+    line-height:1.1;
+    color:#fff;
+    margin-bottom:18px;
+    letter-spacing:-.02em;
+  }
+  .cta-final h2 span{color:var(--dourado)}
+  .cta-final p{color:var(--texto-suave);font-size:16.5px;margin-bottom:34px}
+  .cta-final .btn{padding:19px 40px;font-size:14.5px}
+
+  /* ---------- Rodapé ---------- */
+  footer{
+    background:#070708;
+    border-top:1px solid rgba(212,165,55,.2);
+    padding:58px 0 26px;
+    font-size:14px;
+  }
+  .rodape-grid{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .rodape-grid h4{
+    font-size:11.5px;
+    font-weight:900;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--dourado);
+    margin-bottom:18px;
+  }
+  .rodape-grid p{color:var(--texto-suave);font-size:14px;max-width:340px}
+  .rodape-grid ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .rodape-grid ul a{color:var(--texto-suave);transition:color .2s}
+  .rodape-grid ul a:hover{color:var(--dourado)}
+  .rodape-logo{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#fff;
+    margin-bottom:6px;
+  }
+  .rodape-logo span{color:var(--dourado)}
+  .rodape-sub{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    margin-bottom:18px;
+  }
+  .rodape-base{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:14px;
+    padding-top:24px;
+    font-size:12.5px;
+    color:#7C766C;
+  }
+  .aviso-rodape{
+    background:rgba(212,165,55,.09);
+    border:1px solid rgba(212,165,55,.32);
+    border-radius:12px;
+    padding:14px 18px;
+    font-size:12.5px;
+    color:var(--dourado-claro);
+    margin-bottom:32px;
+    line-height:1.6;
+  }
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .zap-flutuante{
+    position:fixed;
+    right:22px;bottom:22px;
+    z-index:1200;
+    width:62px;height:62px;
+    border-radius:50%;
+    background:#1FA855;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px rgba(31,168,85,.45);
+    transition:transform .22s;
+  }
+  .zap-flutuante:hover{transform:scale(1.09)}
+  .zap-flutuante svg{width:32px;height:32px;fill:#fff}
+  .zap-flutuante .dica{
+    position:absolute;
+    right:74px;
+    background:var(--preto-3);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    padding:9px 15px;
+    border-radius:9px;
+    white-space:nowrap;
+    opacity:0;
+    transform:translateX(8px);
+    transition:.22s;
+    pointer-events:none;
+    border:1px solid rgba(212,165,55,.35);
+  }
+  .zap-flutuante:hover .dica{opacity:1;transform:translateX(0)}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .sobre-grid,.local-grid,.rodape-grid{grid-template-columns:1fr}
+    .monograma{max-width:400px;order:-1}
+  }
+
+  @media (max-width:820px){
+    :root{--altura-header:96px}
+    .hamburger{display:block}
+    .nav-links{
+      position:absolute;
+      top:100%;left:0;right:0;
+      flex-direction:column;
+      align-items:stretch;
+      gap:0;
+      background:var(--preto-2);
+      border-bottom:1px solid rgba(212,165,55,.25);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .nav-links.aberto{max-height:400px}
+    .nav-links li a{
+      display:block;
+      padding:16px 24px;
+      border-top:1px solid rgba(255,255,255,.07);
+    }
+    .nav-cta{display:none}
+    .hero{padding-top:calc(var(--altura-header) + 52px)}
+    .secao{padding:70px 0}
+    .hero-acoes .btn{width:100%}
+    .rodape-base{flex-direction:column;text-align:center}
+    .zap-flutuante{right:16px;bottom:16px;width:56px;height:56px}
+    .zap-flutuante .dica{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="aviso-demo">
+    Demonstração não oficial · Conteúdo e funcionamento sujeitos à validação da empresa
+  </div>
+  <div class="container">
+    <nav class="nav">
+      <a href="#topo" class="logo">
+        Pizzaria Vitória
+        <span>Borborema · SP</span>
+      </a>
+
+      <ul class="nav-links" id="menu">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+      </ul>
+
+      <a class="nav-cta" href="https://wa.me/5516997532077?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener">
+        Pedir pelo WhatsApp
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="topo">
+  <div class="container">
+    <span class="selo">Delivery em Borborema e região</span>
+
+    <h1>
+      O prazer de comer bem
+      <em>na medida certa.</em>
+    </h1>
+
+    <p class="lead">
+      Pizzas para compartilhar em casa ou na mesa com a família e os amigos.
+      Escolha pelo cardápio e faça seu pedido em poucos toques pelo WhatsApp.
+    </p>
+
+    <div class="hero-acoes">
+      <a class="btn btn-whatsapp" href="https://wa.me/5516997532077?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Fazer pedido
+      </a>
+      <a class="btn btn-ghost" href="#localizacao">Ver localização e horários</a>
+    </div>
+
+    <div class="hero-fatos">
+      <div class="fato">
+        <span class="rotulo">Endereço</span>
+        <span class="valor">Rua Quintino Bocaiúva, 468 — Centro</span>
+      </div>
+      <div class="fato">
+        <span class="rotulo">Atendimento</span>
+        <span class="valor">Quarta a domingo e feriados</span>
+      </div>
+      <div class="fato">
+        <span class="rotulo">WhatsApp</span>
+        <span class="valor">(16) 99753-2077</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVIÇOS ================= -->
+<section class="secao" id="servicos">
+  <div class="container">
+    <div class="cabecalho">
+      <span class="kicker">Serviços</span>
+      <h2>Tudo o que você precisa para pedir</h2>
+      <p>Do escolher ao receber, em um caminho simples — sem aplicativo obrigatório e sem cadastro.</p>
+    </div>
+
+    <div class="grade-3">
+      <article class="card">
+        <div class="icone">🍕</div>
+        <h3>Pizza para compartilhar</h3>
+        <p>Opções pensadas para o casal, a família e o grupo de amigos que querem dividir uma boa noite.</p>
+      </article>
+
+      <article class="card">
+        <div class="icone">💬</div>
+        <h3>Pedido pelo WhatsApp</h3>
+        <p>Fale direto com a pizzaria, tire dúvidas e confirme o pedido em uma única conversa.</p>
+        <a class="link-card" href="https://wa.me/5516997532077?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener">Abrir conversa →</a>
+      </article>
+
+      <article class="card">
+        <div class="icone">🛵</div>
+        <h3>Delivery</h3>
+        <p>Receba o pedido no conforto de casa, direto do balcão da pizzaria para a sua mesa.</p>
+      </article>
+
+      <article class="card">
+        <div class="icone">📖</div>
+        <h3>Cardápio completo</h3>
+        <p>Confira sabores, tamanhos e condições antes de pedir. Sempre atualizado pela equipe.</p>
+        <a class="link-card" href="https://drive.google.com/file/d/1b1anP6ONteZvxsvHmdiTjytAObqkjg9C/view" target="_blank" rel="noopener">Ver cardápio →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIFERENCIAIS ================= -->
+<section class="secao" id="diferenciais">
+  <div class="container">
+    <div class="cabecalho">
+      <span class="kicker">Diferenciais</span>
+      <h2>Por que pedir na Pizzaria Vitória</h2>
+      <p>A razão simples por trás de uma boa escolha para a sua noite.</p>
+    </div>
+
+    <div class="grade-4">
+      <div class="diferencial">
+        <span class="num">01</span>
+        <h3>Contato direto</h3>
+        <p>Você conversa com a própria pizzaria pelo WhatsApp, sem intermediários.</p>
+      </div>
+      <div class="diferencial">
+        <span class="num">02</span>
+        <h3>No Centro de Borborema</h3>
+        <p>Endereço fácil de encontrar, com retirada rápida para quem prefere buscar.</p>
+      </div>
+      <div class="diferencial">
+        <span class="num">03</span>
+        <h3>Cardápio sempre à mão</h3>
+        <p>Acesso aberto ao cardápio oficial antes de decidir o que pedir.</p>
+      </div>
+      <div class="diferencial">
+        <span class="num">04</span>
+        <h3>Quarta a domingo</h3>
+        <p>Aberto também em feriados, para as ocasiões em que a família toda se junta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DEPOIMENTOS ================= -->
+<section class="secao secao--clara" id="depoimentos">
+  <div class="container">
+    <div class="cabecalho">
+      <span class="kicker">Depoimentos</span>
+      <h2>O que dizem sobre a Pizzaria Vitória</h2>
+    </div>
+
+    <div class="nota-conteudo">
+      <strong>Atenção:</strong>
+      <span>Os depoimentos abaixo são <strong>ilustrativos e ainda não foram confirmados</strong> pela empresa. Substitua por avaliações reais, com autorização dos clientes, antes de publicar esta página.</span>
+    </div>
+
+    <div class="grade-3">
+      <article class="depoimento">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“Chegou quente e na hora certa. A pizza grande resolveu a noite inteira da família sem complicação.”</blockquote>
+        <div class="autor">
+          <div class="avatar">A</div>
+          <div>
+            <div class="nome">Aguardando depoimento real</div>
+            <div class="origem">Cliente de Borborema — a confirmar</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="depoimento">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“Pedir pelo WhatsApp foi rápido: mandei a mensagem, escolhi os sabores e ficou tudo combinado.”</blockquote>
+        <div class="autor">
+          <div class="avatar">B</div>
+          <div>
+            <div class="nome">Aguardando depoimento real</div>
+            <div class="origem">Cliente da região — a confirmar</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="depoimento">
+        <div class="estrelas">★★★★★</div>
+        <blockquote>“A gente divide entre os amigos sempre que dá vontade de comer bem sem sair de casa.”</blockquote>
+        <div class="autor">
+          <div class="avatar">C</div>
+          <div>
+            <div class="nome">Aguardando depoimento real</div>
+            <div class="origem">Cliente de Borborema — a confirmar</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="secao" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-texto">
+        <span class="kicker">Sobre nós</span>
+        <h2>Uma pizzaria de bairro, feita para reunir gente</h2>
+        <p>
+          A <strong>Pizzaria Vitória</strong> atende Borborema e região com pizzas para
+          compartilhar, em um caminho de pedido simples: escolher, chamar no WhatsApp e receber.
+        </p>
+        <p>
+          A casa funciona no Centro da cidade e mantém seus canais abertos — WhatsApp,
+          telefone fixo, redes sociais e cardápio público — para que cada cliente encontre
+          do seu jeito.
+        </p>
+        <p class="destaque">
+          O prazer de comer bem na medida certa.
+        </p>
+      </div>
+
+      <div class="monograma" role="img" aria-label="Monograma da Pizzaria Vitória">
+        <div class="letra">V</div>
+        <div class="assinatura">Pizzaria Vitória · Borborema SP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCALIZAÇÃO ================= -->
+<section class="secao secao--clara" id="localizacao">
+  <div class="container">
+    <div class="cabecalho">
+      <span class="kicker">Localização e horário</span>
+      <h2>Onde estamos e quando estamos abertos</h2>
+    </div>
+
+    <div class="local-grid">
+      <div class="painel">
+        <h3>📍 Onde estamos</h3>
+
+        <div class="linha-info">
+          <div class="marca">🏠</div>
+          <div>
+            <span class="rotulo">Endereço</span>
+            <span class="valor">Rua Quintino Bocaiúva, 468 — Centro<br>Borborema/SP · CEP 14955-000</span>
+            <span class="tag-validar">Confirmar nº da rua</span>
+          </div>
+        </div>
+
+        <div class="linha-info">
+          <div class="marca">💬</div>
+          <div>
+            <span class="rotulo">WhatsApp para pedidos</span>
+            <span class="valor"><a href="https://wa.me/5516997532077" target="_blank" rel="noopener">(16) 99753-2077</a></span>
+          </div>
+        </div>
+
+        <div class="linha-info">
+          <div class="marca">☎️</div>
+          <div>
+            <span class="rotulo">Telefone fixo</span>
+            <span class="valor"><a href="tel:+551632663837">(16) 3266-3837</a> · <a href="tel:+551632663739">(16) 3266-3739</a></span>
+          </div>
+        </div>
+
+        <a class="btn btn-vermelho" style="margin-top:22px;width:100%"
+           href="https://www.google.com/maps/search/?api=1&query=Rua+Quintino+Bocai%C3%BAva,+468+-+Centro,+Borborema+-+SP"
+           target="_blank" rel="noopener">
+          Como chegar no Google Maps
+        </a>
+      </div>
+
+      <div class="painel">
+        <h3>🕐 Horário de funcionamento</h3>
+
+        <ul class="horarios">
+          <li><span class="dia">Segunda</span><span class="hora">Fechado</span></li>
+          <li><span class="dia">Terça</span><span class="hora">Fechado</span></li>
+          <li><span class="dia">Quarta</span><span class="hora">17h00 — 22h30</span></li>
+          <li><span class="dia">Quinta</span><span class="hora">17h00 — 22h30</span></li>
+          <li><span class="dia">Sexta</span><span class="hora">17h00 — 22h30</span></li>
+          <li><span class="dia">Sábado</span><span class="hora">17h00 — 22h30</span></li>
+          <li><span class="dia">Domingo e feriados</span><span class="hora">17h00 — 22h30</span></li>
+        </ul>
+
+        <div class="nota-conteudo" style="margin-top:24px;margin-bottom:0">
+          <strong>Conflito de fontes:</strong>
+          <span>O Instagram oficial da pizzaria informa <strong>quarta a domingo e feriados, das 17h às 22h30</strong>. A página oficial da prefeitura informa <strong>terça a domingo, das 18h às 00h</strong>. Confirme com a empresa antes de publicar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAMADA FINAL ================= -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Com fome? <span>Peça agora</span> pelo WhatsApp</h2>
+    <p>
+      Mande uma mensagem, escolha os sabores e deixe o resto com a gente.
+      Simples assim — do primeiro oi até a pizza chegar na mesa.
+    </p>
+    <a class="btn btn-whatsapp" href="https://wa.me/5516997532077?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Fazer pedido pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="container">
+    <div class="aviso-rodape">
+      <strong>Demonstração não oficial.</strong> Conteúdo e funcionamento sujeitos à validação da empresa.
+      Página de demonstração local, não publicada e não indexada. Não há envio de dados,
+      formulários, pagamentos ou rastreamento.
+    </div>
+
+    <div class="rodape-grid">
+      <div>
+        <div class="rodape-logo">Pizzaria <span>Vitória</span></div>
+        <div class="rodape-sub">Borborema · São Paulo</div>
+        <p>Pizzas para compartilhar com família e amigos, com pedido direto pelo WhatsApp e delivery no Centro de Borborema.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5516997532077" target="_blank" rel="noopener">WhatsApp (16) 99753-2077</a></li>
+          <li><a href="tel:+551632663837">Fixo (16) 3266-3837</a></li>
+          <li><a href="https://www.instagram.com/pizzariavitoriaborborema/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://linktr.ee/pizzariavitoriaborb" target="_blank" rel="noopener">Linktree oficial</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Rua+Quintino+Bocai%C3%BAva,+468+-+Centro,+Borborema+-+SP" target="_blank" rel="noopener">Como chegar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rodape-base">
+      <span>© 2026 Pizzaria Vitória — Borborema/SP. Todos os direitos reservados.</span>
+      <span>Demonstração não oficial · não publicada</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLUTUANTE ================= -->
+<a class="zap-flutuante"
+   href="https://wa.me/5516997532077?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido.%20Podem%20me%20ajudar%3F"
+   target="_blank" rel="noopener"
+   aria-label="Fazer pedido pelo WhatsApp">
+  <span class="dica">Pedir pelo WhatsApp</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  (function(){
+    var botao = document.getElementById('hamburger');
+    var menu = document.getElementById('menu');
+
+    botao.addEventListener('click', function(){
+      var aberto = menu.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+
+    menu.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        menu.classList.remove('aberto');
+        botao.setAttribute('aria-expanded','false');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
