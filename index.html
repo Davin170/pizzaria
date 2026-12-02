@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pizzaria Vitória · Disk Pizza e Pizzaria em Borborema SP</title>
 <meta name="robots" content="index, follow">
+<link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
@@ -270,6 +271,19 @@
   }
   .pizza-svg{width:78%;height:auto;display:block}
 
+  .selo-logo{
+    position:absolute;
+    right:2%;
+    bottom:6%;
+    width:34%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--dourado);
+    box-shadow:0 18px 44px rgba(0,0,0,.6);
+    z-index:3;
+  }
+
   @keyframes suar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
   @keyframes girar{to{transform:rotate(360deg)}}
 
@@ -470,14 +484,14 @@
     border-radius:50%;
     animation: girar 80s linear infinite;
   }
-  .monograma .letra{
-    font-size:clamp(5rem,12vw,9rem);
-    font-weight:900;
-    color:var(--dourado);
-    line-height:1;
+  .monograma .logo-mono{
     position:relative;
-    text-shadow:0 10px 40px rgba(212,165,55,.4);
-    letter-spacing:-.05em;
+    width:62%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border-radius:26px;
+    border:2px solid rgba(212,165,55,.55);
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
   }
   .monograma .assinatura{
     position:relative;
@@ -553,7 +567,15 @@
     color:var(--preto);
     text-transform:uppercase;
   }
-  .horarios .hora{font-size:14.5px;font-weight:400;color:#5C564C}
+  .horarios .hora{
+    font-family:'Montserrat',system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    font-weight:700;
+    color:#3D372F;
+    font-variant-numeric:tabular-nums;
+    font-feature-settings:"tnum" 1;
+    letter-spacing:-.015em;
+  }
 
   /* ================= Chamada final ================= */
   .cta-final{
@@ -878,6 +900,8 @@
 
             <circle cx="210" cy="210" r="136" fill="url(#brilho)"/>
           </svg>
+
+          <img class="selo-logo" src="assets/avatar.jpg" alt="Logo oficial da Pizzaria Vitória" width="400" height="400" loading="lazy">
         </div>
       </div>
 
@@ -976,8 +1000,8 @@
         </p>
       </div>
 
-      <div class="monograma revelar-img" style="--atraso:.15s" role="img" aria-label="Monograma da Pizzaria Vitória">
-        <div class="letra">V</div>
+      <div class="monograma revelar-img" style="--atraso:.15s" role="img" aria-label="Logo oficial da Pizzaria Vitória">
+        <img class="logo-mono" src="assets/avatar.jpg" alt="Logo oficial da Pizzaria Vitória Disk Pizza e Pizzaria" width="400" height="400" loading="lazy">
         <div class="assinatura">Pizzaria Vitória · Borborema SP</div>
       </div>
     </div>
