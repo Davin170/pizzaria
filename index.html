@@ -269,19 +269,16 @@
     border:1px dashed rgba(212,165,55,.4);
     animation: girar 60s linear infinite;
   }
-  .pizza-svg{width:78%;height:auto;display:block}
 
-  .selo-logo{
+  .logo-cheia{
     position:absolute;
-    right:12%;
-    bottom:14%;
-    width:36%;
+    left:50%;
+    top:50%;
+    width:90%;
     height:auto;
-    aspect-ratio:1/1;
-    object-fit:contain;
-    border-radius:50%;
-    box-shadow:0 18px 44px rgba(0,0,0,.6);
+    transform:translate(-50%,-50%);
     z-index:3;
+    filter:drop-shadow(0 10px 24px rgba(0,0,0,.55));
   }
 
   @keyframes suar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -476,22 +473,11 @@
     overflow:hidden;
     box-shadow:0 40px 90px rgba(0,0,0,.55);
   }
-  .monograma::before{
-    content:"";
-    position:absolute;
-    width:74%;height:74%;
-    border:1px dashed rgba(212,165,55,.32);
-    border-radius:50%;
-    animation: girar 80s linear infinite;
-  }
   .monograma .logo-mono{
     position:relative;
-    width:64%;
+    width:94%;
     height:auto;
-    aspect-ratio:1/1;
-    object-fit:contain;
-    border-radius:50%;
-    box-shadow:0 20px 50px rgba(0,0,0,.6);
+    filter:drop-shadow(0 12px 28px rgba(0,0,0,.55));
   }
   .monograma .assinatura{
     position:relative;
@@ -852,56 +838,8 @@
 
       <div class="hero-visual revelar-img">
         <div class="disco">
-          <svg class="pizza-svg" viewBox="0 0 420 420" role="img" aria-label="Ilustração de pizza">
-            <defs>
-              <radialGradient id="queijo" cx="34%" cy="28%" r="78%">
-                <stop offset="0%" stop-color="#F8E5B4"/>
-                <stop offset="100%" stop-color="#E7C578"/>
-              </radialGradient>
-              <linearGradient id="borda" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#F0CE7E"/>
-                <stop offset="100%" stop-color="#C08D28"/>
-              </linearGradient>
-              <radialGradient id="brilho" cx="30%" cy="24%" r="60%">
-                <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".38"/>
-                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
 
-            <circle cx="210" cy="210" r="176" fill="none" stroke="#D4A537" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round"/>
-            <circle cx="210" cy="210" r="158" fill="url(#borda)"/>
-            <circle cx="210" cy="210" r="146" fill="#A81C25"/>
-            <circle cx="210" cy="210" r="136" fill="url(#queijo)"/>
-
-            <g fill="#8E1B23">
-              <circle cx="152" cy="150" r="19"/>
-              <circle cx="258" cy="138" r="17"/>
-              <circle cx="292" cy="222" r="19"/>
-              <circle cx="214" cy="252" r="18"/>
-              <circle cx="134" cy="244" r="16"/>
-              <circle cx="196" cy="166" r="14"/>
-              <circle cx="248" cy="308" r="15"/>
-              <circle cx="146" cy="316" r="13"/>
-            </g>
-
-            <g fill="#1A1A1C" opacity=".9">
-              <circle cx="230" cy="196" r="9"/>
-              <circle cx="176" cy="212" r="8"/>
-              <circle cx="272" cy="170" r="7"/>
-              <circle cx="180" cy="292" r="8"/>
-              <circle cx="264" cy="266" r="8"/>
-            </g>
-
-            <g fill="#F0CE7E" opacity=".55">
-              <circle cx="206" cy="212" r="6"/>
-              <circle cx="160" cy="184" r="5"/>
-              <circle cx="256" cy="240" r="5"/>
-            </g>
-
-            <circle cx="210" cy="210" r="136" fill="url(#brilho)"/>
-          </svg>
-
-          <img class="selo-logo" src="assets/logo-redonda.png" alt="Logo oficial da Pizzaria Vitória" width="600" height="600" loading="lazy">
+          <img class="logo-cheia" src="assets/logo-cheia.png" alt="Logo oficial da Pizzaria Vitória" width="900" height="789">
         </div>
       </div>
 
@@ -1001,8 +939,7 @@
       </div>
 
       <div class="monograma revelar-img" style="--atraso:.15s" role="img" aria-label="Logo oficial da Pizzaria Vitória">
-        <img class="logo-mono" src="assets/logo-redonda.png" alt="Logo oficial da Pizzaria Vitória Disk Pizza e Pizzaria" width="600" height="600" loading="lazy">
-        <div class="assinatura">Pizzaria Vitória · Borborema SP</div>
+        <img class="logo-mono" src="assets/logo-cheia.png" alt="Logo oficial da Pizzaria Vitória Disk Pizza e Pizzaria" width="900" height="789" loading="lazy">
       </div>
     </div>
   </div>
